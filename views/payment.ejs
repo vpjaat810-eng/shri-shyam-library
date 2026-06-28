@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Complete Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-100 to-green-100 min-h-screen flex items-center justify-center p-4">
+
+<%
+const pricePerDay = 20;
+
+// Date calculation
+const start = new Date(booking.startDate);
+const end = new Date(booking.endDate);
+
+const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+const totalAmount = days * pricePerDay;
+
+const upiId = "vpajmerpnb@ybl";   // ← अपना UPI ID डालें
+const name = "Shri Shyam Library";
+
+// 🔥 SMART UPI LINK (Auto UTR Capture)
+const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${totalAmount}&cu=INR&tn=BOOKING_${booking.seatNo}_${booking._id}&tr=${booking._id}`;
+
+// QR Generate
+const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiLink)}`;
+%>
+
+<div class="bg-white shadow-2xl rounded-2xl p-8 max-w-md w-full text-center">
+
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Complete Payment</h2>
+
+  <div class="text-left mb-5 text-sm md:text-base text-gray-700">
+    <p><strong>Seat:</strong> <%= booking.seatNo %></p>
+    <p><strong>Shift:</strong> <%= booking.shift %></p>
+    <p><strong>Period:</strong> <%= booking.startDate %> to <%= booking.endDate %></p>
+  </div>
+
+  <!-- QR -->
+  <div class="flex justify-center mb-4">
+    <img src="<%= qrUrl %>" class="rounded-xl shadow-md">
+  </div>
+
+  <div class="mb-4">
+    <p class="text-sm text-gray-600">Days: <strong><%= days %></strong></p>
+    <p class="text-sm text-gray-600">Rate: ₹20 / Day</p>
+    <p class="text-xl font-bold text-green-600 mt-2">
+      Total: ₹<%= totalAmount %>
+    </p>
+  </div>
+
+  <p class="text-xs text-gray-500 mb-4">
+    UPI ID: <strong><%= upiId %></strong>
+  </p>
+
+  <!-- UTR Form -->
+  <form method="POST" action="/submit-utr/<%= booking._id %>">
+    <input 
+      type="text"
+      name="utr"
+      placeholder="Enter UTR Number"
+      required
+      class="border p-3 w-full mb-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400"
+    >
+
+    <button class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl w-full transition duration-300 font-semibold">
+      Submit UTR
+    </button>
+  </form>
+
+</div>
+
+</body>
+</html>

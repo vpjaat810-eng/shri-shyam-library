@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-100 flex">
+
+<!-- SIDEBAR -->
+<div class="w-64 bg-gray-900 text-white min-h-screen p-5 hidden md:block">
+
+  <h2 class="text-2xl font-bold mb-8 text-center">Admin Panel</h2>
+
+  <ul class="space-y-4">
+    <li>
+      <a href="/admin" class="block p-2 rounded bg-gray-700">
+        📊 Dashboard
+      </a>
+    </li>
+    <li>
+      <a href="/admin-users" class="block p-2 rounded hover:bg-gray-700">
+        👥 Manage Users
+      </a>
+    </li>
+    <li>
+      <a href="/admin-payments" class="block p-2 rounded hover:bg-gray-700">
+        💳 Payment Requests
+      </a>
+    </li>
+    <li>
+      <a href="/logout" class="block p-2 rounded hover:bg-red-600">
+        🚪 Logout
+      </a>
+    </li>
+  </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="flex-1 p-6">
+
+  <!-- TOP BAR -->
+  <div class="bg-white shadow rounded-lg p-4 mb-6 flex justify-between items-center">
+    <h1 class="text-xl font-semibold">Dashboard Overview</h1>
+    <span class="text-gray-600">Shri Shyam Library</span>
+  </div>
+
+  <!-- CARDS -->
+  <div class="grid md:grid-cols-4 gap-6 mb-10">
+
+    <div class="bg-white p-6 rounded-xl shadow text-center">
+      <h3 class="text-gray-500">Total Users</h3>
+      <p class="text-2xl font-bold text-blue-600"><%= totalUsers %></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow text-center">
+      <h3 class="text-gray-500">Total Bookings</h3>
+      <p class="text-2xl font-bold text-green-600"><%= totalBookings %></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow text-center">
+      <h3 class="text-gray-500">Pending Payments</h3>
+      <p class="text-2xl font-bold text-red-600"><%= pendingPayments %></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow text-center">
+      <h3 class="text-gray-500">Total Revenue</h3>
+      <p class="text-2xl font-bold text-purple-600">₹<%= totalRevenue %></p>
+    </div>
+
+  </div>
+
+  <!-- CHARTS -->
+  <div class="grid md:grid-cols-2 gap-10">
+
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h3 class="font-semibold mb-4 text-center">Shift Distribution</h3>
+      <canvas id="shiftChart"></canvas>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h3 class="font-semibold mb-4 text-center">Bookings Overview</h3>
+      <canvas id="bookingChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  const ctx1 = document.getElementById('shiftChart');
+  new Chart(ctx1, {
+    type: 'pie',
+    data: {
+      labels: ['Morning', 'Evening'],
+      datasets: [{
+        data: [<%= morning %>, <%= evening %>],
+        backgroundColor: ['#3b82f6', '#10b981']
+      }]
+    }
+  });
+
+  const ctx2 = document.getElementById('bookingChart');
+  new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['Users', 'Bookings', 'Pending'],
+      datasets: [{
+        label: 'Library Data',
+        data: [<%= totalUsers %>, <%= totalBookings %>, <%= pendingPayments %>],
+        backgroundColor: ['#6366f1', '#22c55e', '#ef4444']
+      }]
+    }
+  });
+</script>
+
+</body>
+</html>
