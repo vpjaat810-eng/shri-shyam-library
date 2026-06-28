@@ -8,7 +8,7 @@ const app = express();
 /* ================= DATABASE ================= */
 
 mongoose.connect(
-  'mongodb+srv://vpjaat810_db_user:Library12345@cluster0.rvtoxdb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0'
+  'mongodb+srv://vpjaat810_db_user:Library12345@cluster0.rvtoxdb.mongodb.net/shyamLibrary?retryWrites=true&w=majority&appName=Cluster0'
 )
 .then(() => console.log('DB Connected'))
 .catch(err => console.log(err));
