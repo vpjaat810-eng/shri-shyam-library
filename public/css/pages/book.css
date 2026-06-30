@@ -1,0 +1,165 @@
+/* ==========================================================================
+   📖 PAGE-SPECIFIC STYLESHEET: BOOK SEAT UI (book.ejs)
+   Project: Shri Shyam Library Management System UI Redesign
+   Architecture: High-Density Interactive Seat Matrix & Grid Filters
+   ========================================================================== */
+
+/* --- 1. Filter Section Controls & Grid Layout --- */
+.book-filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-6);
+}
+
+.book-filter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+/* Dedicated form group alignment container to absorb submission button spacing */
+.filter-action-group {
+  margin-bottom: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.filter-submit-btn {
+  width: 100%;
+  height: 42px;
+}
+
+/* --- 2. Seat Selection Grid Container --- */
+.seat-selection-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+/* --- 3. Seat Card Base Component --- */
+.seat-card {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.seat-card-view {
+  padding: var(--space-4) var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.seat-card-view:hover {
+  transform: translateY(-2px);
+}
+
+/* --- 4. Available Seat State --- */
+.seat-card input[type="radio"] ~ .seat-box-available {
+  background: var(--success-glow);
+  color: var(--success);
+  border-color: rgba(16, 185, 129, 0.15);
+}
+
+.seat-card:hover input[type="radio"]:not(:disabled) ~ .seat-box-available {
+  border-color: var(--success);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- 5. Booked Seat State --- */
+.seat-card input[type="radio"]:disabled ~ .seat-box-booked {
+  background: var(--danger-glow);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.1);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* --- 6. Selected Seat State --- */
+.seat-card input[type="radio"]:checked ~ .seat-box-available {
+  background: var(--primary);
+  color: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* --- 7. Booking Execution Section --- */
+.booking-action-panel {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.booking-section-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text-main);
+  margin-bottom: var(--space-4);
+}
+
+.booking-submit-btn {
+  width: 100%;
+  padding: var(--space-3);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-base);
+}
+
+/* ==========================================================================
+   📱 8, 9, 10, 11. RESPONSIVE BREAKPOINT MATRICES & OPTIMIZATIONS
+   ========================================================================== */
+
+/* --- Mobile Custom Adjustments (< 640px) --- */
+@media (max-width: 639px) {
+  .seat-card-view {
+    padding: var(--space-3) var(--space-1);
+    font-size: var(--text-xs);
+  }
+}
+
+/* --- Tablet / Medium Screens Optimization (>= 640px) --- */
+@media (min-width: 640px) {
+  .seat-selection-matrix {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+  }
+  
+  .book-filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: flex-end;
+  }
+}
+
+/* --- Laptop / Desktop Densities Optimization (>= 1024px) --- */
+@media (min-width: 1024px) {
+  .seat-selection-matrix {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  
+  .book-filter-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .book-page-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Hidden Radio Button
+   ========================================================================== */
+.seat-card input[type="radio"] {
+  display: none;
+}

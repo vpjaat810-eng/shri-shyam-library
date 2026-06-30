@@ -1,5 +1,210 @@
-<form method="POST" action="/login">
- <input name="mobile" placeholder="Mobile" required>
- <input name="pin" type="password" placeholder="PIN" required>
- <button>Login</button>
-</form>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Hub — Shree Shyam Library</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/pages/auth.css">
+</head>
+<body>
+
+  <div class="auth-mesh-grid"></div>
+  <div class="auth-glow-orb-1"></div>
+
+  <main class="auth-layout" aria-live="polite">
+    <div class="auth-split-wrapper">
+      
+      <section class="auth-brand-side">
+        <div class="brand-showcase-content">
+          <div class="library-feather-emblem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          
+          <div class="library-brand-title">SHREE <span class="highlight-orange">SHYAM</span> LIBRARY</div>
+          <div class="library-brand-tagline">STUDY POINT</div>
+          
+          <div class="divider-line-glow"></div>
+          
+          <h2 class="brand-hero-text">Where Dreams Become <span class="highlight-orange">Reality</span></h2>
+          <p class="brand-sub-hero">Study Smart. Stay Focused. Achieve Success.</p>
+        </div>
+      </section>
+
+      <section class="auth-card-side">
+        <article class="auth-card">
+          
+          <header class="auth-header">
+            <div class="auth-user-avatar-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h1 class="page-title">Welcome Back 👋</h1>
+            <p class="page-subtitle">Continue Your Study Journey</p>
+          </header>
+
+          <section class="auth-content">
+            <form method="POST" action="/login" id="auth-submit-form">
+              
+              <div class="form-group custom-auth-group">
+                <div class="input-icon-wrapper">
+                  <span class="field-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </span>
+                  <input 
+                    type="text" 
+                    id="login-mobile"
+                    name="mobile" 
+                    class="form-control unique-auth-input" 
+                    placeholder="Mobile Number" 
+                    required
+                    autocomplete="tel"
+                  >
+                </div>
+              </div>
+
+              <div class="form-group custom-auth-group">
+                <div class="input-icon-wrapper">
+                  <span class="field-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </span>
+                  <input 
+                    type="password" 
+                    id="login-pin"
+                    name="pin" 
+                    class="form-control unique-auth-input input-with-action" 
+                    placeholder="Password" 
+                    required
+                    autocomplete="current-password"
+                  >
+                  <button 
+                    type="button" 
+                    id="pin-toggle-btn" 
+                    class="input-toggle-trigger" 
+                    aria-controls="login-pin" 
+                    aria-label="Toggle Field Visibility"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-meta-links">
+                <label class="checkbox">
+                  <input type="checkbox" id="remember-me-checkbox" checked>
+                  <span class="text-xs font-semibold">Remember Me</span>
+                </label>
+                <a href="#" class="auth-link text-xs font-semibold">Forgot Password?</a>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-block text-uppercase font-bold">
+                <span id="btn-text-label">LOGIN</span>
+                <span id="btn-spinner-element" class="spinner spinner-sm btn-spinner-hidden"></span>
+              </button>
+              
+            </form>
+
+            <div class="auth-alternative-router-line text-center text-xs font-medium">
+              Don't have Membership? <a href="/register" class="highlight-orange-link font-semibold">Register Now</a>
+            </div>
+          </section>
+
+        </article>
+      </section>
+
+    </div>
+
+    <footer class="auth-amenities-footer">
+      <div class="amenity-item">
+        <div class="amenity-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="amenity-meta-text">
+          <span class="amenity-title">24x7</span>
+          <span class="amenity-desc">Study Environment</span>
+        </div>
+      </div>
+
+      <div class="amenity-item">
+        <div class="amenity-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+          </svg>
+        </div>
+        <div class="amenity-meta-text">
+          <span class="amenity-title">AC</span>
+          <span class="amenity-desc">Hall Zone</span>
+        </div>
+      </div>
+
+      <div class="amenity-item">
+        <div class="amenity-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <circle cx="12" cy="20" r="1"></circle>
+          </svg>
+        </div>
+        <div class="amenity-meta-text">
+          <span class="amenity-title">High Speed</span>
+          <span class="amenity-desc">Free WiFi</span>
+        </div>
+      </div>
+
+      <div class="amenity-item">
+        <div class="amenity-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="amenity-meta-text">
+          <span class="amenity-title">Power</span>
+          <span class="amenity-desc">100% Backup</span>
+        </div>
+      </div>
+
+      <div class="amenity-item">
+        <div class="amenity-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="2" x2="6" y2="4"></line>
+            <line x1="10" y1="2" x2="10" y2="4"></line>
+          </svg>
+        </div>
+        <div class="amenity-meta-text">
+          <span class="amenity-title">Cafeteria</span>
+          <span class="amenity-desc">In-House Facility</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   🎬 ANIMATION MATRIX ENGINE
+   Architecture: Cubic-Bezier Vector Transitions & Hardware Accelerated Skeletons
+   ========================================================================== */
+
+/* --- SPIN FACTORY ENGINE --- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+.spinner-sm { width: 16px; height: 16px; border-width: 1.5px; }
+.spinner-lg { width: 32px; height: 32px; border-width: 3px; }
+
+/* --- HARDWARE REFRESH GRADIENT SHIFT SKELETON --- */
+@keyframes skeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg-app) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  width: 100%;
+  height: 1rem;
+}
+.skeleton-avatar { width: 40px; height: 40px; border-radius: 50%; }
+.skeleton-title { height: 1.75rem; width: 60%; margin-bottom: var(--space-3); }
+.skeleton-text { height: 1rem; width: 100%; margin-bottom: var(--space-2); }
+
+/* --- TRANSITIONS TRANSFORM LAYERS --- */
+@keyframes modalSlideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toastSlideIn {
+  from { transform: translateY(24px) scale(0.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Tooltip Transitions Matrix */
+.tooltip-container { position: relative; display: inline-block; }
+.tooltip-container::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  z-index: var(--z-toast);
+  box-shadow: var(--shadow-md);
+}
+.tooltip-container:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-8px); }

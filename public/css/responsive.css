@@ -1,0 +1,66 @@
+/* ==========================================================================
+   📱 RESPONSIVE BREAKPOINT MATRICES
+   Architecture: Mobile First Adaptive Viewport Matrix & Desktop Table Fixes
+   ========================================================================== */
+
+/* --- PERSISTENT RESPONSIVE WRAPPER (All Viewports Constraint) --- */
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+/* --- MOBILE DEFAULT FRAME LAYOUT (< 1024px) --- */
+@media (max-width: 1023.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-premium);
+  }
+  
+  .content-area {
+    margin-left: 0 !important;
+  }
+}
+
+/* --- TABLET ADAPTATION METRICS (>= 640px) --- */
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .seat-selection-matrix { grid-template-columns: repeat(6, 1fr); gap: var(--space-4); }
+}
+
+@media (min-width: 768px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- DESKTOP VIEWPORT HORIZONS OVERLAY (>= 1024px) --- */
+@media (min-width: 1024px) {
+  .topbar-trigger {
+    display: none !important;
+  }
+  
+  .content-area {
+    margin-left: var(--sidebar-width);
+  }
+  
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .seat-selection-matrix { grid-template-columns: repeat(8, 1fr); }
+}
+
+/* --- PRINT ACCESSIBILITY LEDGER SAFE ARCHITECTURE --- */
+@media print {
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 12pt; }
+  .sidebar, .topbar, .btn, .pagination, .toast-container, .modal-overlay { display: none !important; }
+  .content-area { margin-left: 0 !important; padding: 0 !important; }
+  .card { border: none !important; box-shadow: none !important; transform: none !important; }
+  .table th { background: #F1F5F9 !important; color: #000000 !important; border-bottom: 2px solid #000000 !important; }
+  .table td { border-bottom: 1px solid #E2E8F0 !important; }
+}

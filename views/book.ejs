@@ -3,96 +3,116 @@
 <head>
   <title>Book Seat</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages/book.css">
 </head>
-<body class="bg-gray-100 p-4">
+<body>
 
-<div class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow">
+  <div class="workspace-container">
+    <div class="card shadow-premium">
+      
+      <div class="card-header">
+        <h2>Select Shift & Date</h2>
+      </div>
 
-  <h2 class="text-2xl font-bold mb-4">Select Shift & Date</h2>
+      <div class="card-body">
+        
+        <form method="GET" action="/book" class="book-filter-grid">
 
-  <form method="GET" action="/book" class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="form-group">
+            <label class="form-label">Shift Timing</label>
+            <select name="shift" class="form-select" required>
+              <option value="">Select Shift</option>
+              <option value="Morning" <%= shift=="Morning"?"selected":"" %>>Morning</option>
+              <option value="Evening" <%= shift=="Evening"?"selected":"" %>>Evening</option>
+            </select>
+          </div>
 
-    <select name="shift" class="border p-2 rounded" required>
-      <option value="">Select Shift</option>
-      <option value="Morning" <%= shift=="Morning"?"selected":"" %>>Morning</option>
-      <option value="Evening" <%= shift=="Evening"?"selected":"" %>>Evening</option>
-    </select>
+          <div class="form-group">
+            <label class="form-label">From Date</label>
+            <input type="date"
+                   name="from"
+                   value="<%= from %>"
+                   min="<%= new Date().toISOString().split('T')[0] %>"
+                   class="form-control"
+                   required>
+          </div>
 
-    <input type="date"
-           name="from"
-           value="<%= from %>"
-           min="<%= new Date().toISOString().split('T')[0] %>"
-           class="border p-2 rounded"
-           required>
+          <div class="form-group">
+            <label class="form-label">To Date</label>
+            <input type="date"
+                   name="to"
+                   value="<%= to %>"
+                   min="<%= new Date().toISOString().split('T')[0] %>"
+                   class="form-control"
+                   required>
+          </div>
 
-    <input type="date"
-           name="to"
-           value="<%= to %>"
-           min="<%= new Date().toISOString().split('T')[0] %>"
-           class="border p-2 rounded"
-           required>
+          <div class="form-group filter-action-group">
+            <button class="btn btn-primary filter-submit-btn">
+              Filter Seats
+            </button>
+          </div>
 
-    <button class="bg-blue-600 text-white px-4 py-2 rounded">
-      Filter Seats
-    </button>
+        </form>
 
-  </form>
+        <% if(shift && from && to){ %>
 
-  <% if(shift && from && to){ %>
+        <form method="POST" action="/confirm-booking" class="booking-action-panel">
 
-  <form method="POST" action="/confirm-booking">
+          <input type="hidden" name="shift" value="<%= shift %>">
+          <input type="hidden" name="from" value="<%= from %>">
+          <input type="hidden" name="to" value="<%= to %>">
 
-    <input type="hidden" name="shift" value="<%= shift %>">
-    <input type="hidden" name="from" value="<%= from %>">
-    <input type="hidden" name="to" value="<%= to %>">
+          <h3 class="booking-section-title">Available Seats</h3>
 
-    <h3 class="font-bold mb-3">Available Seats</h3>
+          <div class="seat-selection-matrix">
+            <% for(let i=1;i<=32;i++){ 
+                 let seat="S"+i;
+                 let isBooked=bookedSeats.includes(seat);
+            %>
 
-    <div class="grid grid-cols-4 md:grid-cols-8 gap-3 mb-6">
-      <% for(let i=1;i<=32;i++){ 
-           let seat="S"+i;
-           let isBooked=bookedSeats.includes(seat);
-      %>
+            <label class="seat-card">
+              <input type="radio"
+                     name="seatNo"
+                     value="<%= seat %>"
+                     <%= isBooked?"disabled":"" %>
+                     required>
 
-      <label>
-        <input type="radio"
-               name="seatNo"
-               value="<%= seat %>"
-               <%= isBooked?"disabled":"" %>
-               class="hidden peer">
+              <div class="seat-card-view <%= isBooked?'seat-box-booked':'seat-box-available' %>">
+                <%= seat %>
+              </div>
+            </label>
 
-        <div class="p-3 text-center rounded cursor-pointer
-                    <%= isBooked?"bg-red-400 text-white":"bg-green-200 peer-checked:bg-blue-600 peer-checked:text-white" %>">
-          <%= seat %>
-        </div>
-      </label>
+            <% } %>
+          </div>
 
-      <% } %>
+          <button class="btn btn-success booking-submit-btn">
+            Proceed to Payment
+          </button>
+
+        </form>
+
+        <% } %>
+
+      </div>
     </div>
+  </div>
 
-    <button class="bg-green-600 text-white px-6 py-2 rounded w-full">
-      Proceed to Payment
-    </button>
+  <script>
+    document.querySelectorAll("form")[0].addEventListener("submit", function(e){
+      const from = document.querySelector("input[name='from']").value;
+      const to = document.querySelector("input[name='to']").value;
 
-  </form>
-
-  <% } %>
-
-</div>
-
-<script>
-document.querySelectorAll("form")[0].addEventListener("submit", function(e){
-
-  const from = document.querySelector("input[name='from']").value;
-  const to = document.querySelector("input[name='to']").value;
-
-  if(from >= to){
-    alert("From date must be smaller than To date");
-    e.preventDefault();
-  }
-});
-</script>
+      if(from >= to){
+         alert("From date must be smaller than To date");
+        e.preventDefault();
+      }
+    });
+  </script>
 
 </body>
 </html>
